@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Salary / Tax Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Salary / Tax Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='salary' placeholder='Gross Salary' style='padding:8px;width:160px;'/> Tax % <input id='tax' placeholder='Tax %' style='padding:8px;width:120px;'/><br/><br/>
+<button onclick='calcTax()' style='padding:10px 14px;font-weight:700;'>Calculate</button><h2 id='res'></h2>
+<script>
+function calcTax(){const s=Number(document.getElementById('salary').value);const t=Number(document.getElementById('tax').value);if(isNaN(s)||isNaN(t)){alert('Enter numbers');return;}const taxAmt=s*t/100;document.getElementById('res').innerText='Tax: '+taxAmt.toFixed(2)+' | Net Salary: '+(s-taxAmt).toFixed(2);}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Calorie Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Calorie Calculator</h1></section>
+<section style="padding:18px;">
+<select id='sex' style='padding:8px;'><option value='male'>Male</option><option value='female'>Female</option></select>
+<div class="input-row"><input id='age' placeholder='Age' style='padding:8px;width:80px;'/> <input id='wt' placeholder='Weight (kg)' style='padding:8px;width:120px;'/> <input id='ht' placeholder='Height (cm)' style='padding:8px;width:120px;'/><br/><br/>
+<select id='act' style='padding:8px;'><option value='1.2'>Sedentary</option><option value='1.375'>Lightly active</option><option value='1.55'>Moderately active</option><option value='1.725'>Very active</option></select>
+<br/><br/><button onclick='calcCal()' style='padding:10px 14px;font-weight:700;'>Estimate Daily Calories</button>
+<h2 id='res'></h2>
+<script>
+function calcCal(){const sex=document.getElementById('sex').value;const age=Number(document.getElementById('age').value);const wt=Number(document.getElementById('wt').value);const ht=Number(document.getElementById('ht').value);const act=Number(document.getElementById('act').value);
+if(!age||!wt||!ht){alert('Enter values');return;}
+let bmr=0;
+if(sex==='male') bmr = 10*wt + 6.25*ht - 5*age + 5;
+else bmr = 10*wt + 6.25*ht - 5*age - 161;
+const daily = Math.round(bmr * act);
+document.getElementById('res').innerText = 'Estimated daily calories: ' + daily + ' kcal';
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

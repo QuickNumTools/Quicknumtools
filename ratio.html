@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Ratio Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Ratio Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='x' placeholder='a' style='padding:8px;width:100px;'/> : <input id='y' placeholder='b' style='padding:8px;width:100px;'/><br/><br/>
+<button onclick='calc()' style='padding:10px 14px;font-weight:700;'>Simplify Ratio</button><h2 id='res'></h2>
+<script>
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function calc(){const a=Number(document.getElementById('x').value);const b=Number(document.getElementById('y').value); if(!a||!b){alert('Enter numbers');return;} const g=gcd(a,b); document.getElementById('res').innerText = (a/g) + ' : ' + (b/g);}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

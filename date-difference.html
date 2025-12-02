@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Date Difference Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Date Difference Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='d1' type='date' style='padding:8px;'/> to <input id='d2' type='date' style='padding:8px;'/> <br/><br/>
+<button onclick='calcDiff()' style='padding:10px 14px;font-weight:700;'>Days Between</button><h2 id='res'></h2>
+<script>
+function calcDiff(){const a=new Date(document.getElementById('d1').value);const b=new Date(document.getElementById('d2').value);if(isNaN(a)||isNaN(b)){alert('Select dates');return;}const diff=Math.abs((b-a)/(1000*60*60*24));document.getElementById('res').innerText=diff+' days';}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Compound Interest Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section style="padding:20px; text-align:center;"><h1>Compound Interest Calculator</h1></section>
+<section style="padding:18px;">
+<input id='P' placeholder='Principal' style='padding:8px;width:140px;'/> Rate (%) <input id='R' placeholder='Rate' style='padding:8px;width:100px;'/> Years <input id='T' placeholder='Years' style='padding:8px;width:80px;'/> Compounds/year <input id='n' placeholder='n' style='padding:8px;width:60px;'/><br/><br/>
+<button onclick='calcCI()' style='padding:10px 14px;font-weight:700;'>Calculate</button><h2 id='res'></h2>
+<script>
+function calcCI(){const P=Number(document.getElementById('P').value);const R=Number(document.getElementById('R').value)/100;const T=Number(document.getElementById('T').value);const n=Number(document.getElementById('n').value)||1;if(!P||!R||!T){alert('Enter values');return;}const A=P*Math.pow(1+R/n,n*T);document.getElementById('res').innerText='Amount: '+A.toFixed(2)+' | Interest: '+(A-P).toFixed(2);}
+</script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

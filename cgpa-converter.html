@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - CGPA to Percentage Converter - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>CGPA to Percentage Converter</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id="cgpa" placeholder="Enter CGPA" style="padding:8px; width:160px;"/><br/><br/>
+<button onclick="conv()" style="padding:10px 14px;font-weight:700;">Convert</button>
+<p style="font-size:13px;color:#333">Note: This uses multiplier 9.5 (common conversion).</p>
+<h2 id="res"></h2>
+<script>
+function conv(){
+  const c = parseFloat(document.getElementById('cgpa').value);
+  if(isNaN(c)){alert('Enter number'); return;}
+  document.getElementById('res').innerText = 'Percentage ≈ ' + (c*9.5).toFixed(2) + '%';
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

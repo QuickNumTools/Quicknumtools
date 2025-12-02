@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Time Duration Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Time Duration Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='start' type='datetime-local' style='padding:8px;'/> to <input id='end' type='datetime-local' style='padding:8px;'/> <br/><br/>
+<button onclick='calcDur()' style='padding:10px 14px;font-weight:700;'>Calculate Duration</button><h2 id='res'></h2>
+<script>
+function calcDur(){const s=new Date(document.getElementById('start').value);const e=new Date(document.getElementById('end').value);if(isNaN(s)||isNaN(e)){alert('Select both');return;}let diff=(e-s)/1000; if(diff<0){alert('End must be after start');return;}const days=Math.floor(diff/86400);diff%=86400;const hrs=Math.floor(diff/3600);diff%=3600;const mins=Math.floor(diff/60);document.getElementById('res').innerText=days+' days, '+hrs+' hrs, '+mins+' mins';}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

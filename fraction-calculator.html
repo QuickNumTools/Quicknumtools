@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Fraction Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Fraction Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='a1' placeholder='a numerator' style='padding:6px;width:80px;'/> / <input id='b1' placeholder='a denominator' style='padding:6px;width:80px;'/>
+<select id='op' style='padding:6px;'><option value='add'>+</option><option value='sub'>-</option><option value='mul'>×</option><option value='div'>÷</option></select>
+<input id='a2' placeholder='b numerator' style='padding:6px;width:80px;'/> / <input id='b2' placeholder='b denominator' style='padding:6px;width:80px;'/><br/><br/>
+<button onclick='calcFrac()' style='padding:8px;font-weight:700;'>Compute</button><h2 id='res'></h2>
+<script>
+function gcd(x,y){x=Math.abs(x);y=Math.abs(y);while(y){[x,y]=[y,x%y];}return x;}
+function simplify(n,d){const g=gcd(n,d);return [n/g,d/g];}
+function calcFrac(){
+  let a1=Number(document.getElementById('a1').value), b1=Number(document.getElementById('b1').value), a2=Number(document.getElementById('a2').value), b2=Number(document.getElementById('b2').value);
+  const op=document.getElementById('op').value;
+  if(!b1||!b2){alert('Denominators required'); return;}
+  let n=0,d=1;
+  if(op==='add'){ n=a1*b2 + a2*b1; d=b1*b2; }
+  if(op==='sub'){ n=a1*b2 - a2*b1; d=b1*b2; }
+  if(op==='mul'){ n=a1*a2; d=b1*b2; }
+  if(op==='div'){ n=a1*b2; d=b1*a2; }
+  const s=simplify(n,d);
+  document.getElementById('res').innerText = s[0] + ' / ' + s[1];
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

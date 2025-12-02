@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Percentage Increase/Decrease Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Percentage Increase/Decrease Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='orig' placeholder='Original value' style='padding:8px;width:160px;'/> <input id='newv' placeholder='New value' style='padding:8px;width:160px;'/><br/><br/>
+<button onclick='calcPC()' style='padding:10px 14px;font-weight:700;'>Calculate Change</button><h2 id='res'></h2>
+<script>
+function calcPC(){const o=Number(document.getElementById('orig').value);const n=Number(document.getElementById('newv').value); if(isNaN(o)||isNaN(n)||o===0){alert('Enter valid numbers');return;} const change=(n-o)/o*100; document.getElementById('res').innerText = change.toFixed(2)+ '%';}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

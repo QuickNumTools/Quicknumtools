@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Discount Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Discount Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id="orig" placeholder="Original Price" style="padding:8px; width:160px;"/> Discount % <input id="disc" placeholder="Discount %" style="padding:8px; width:120px;"/><br/><br/>
+<button onclick="calcDisc()" style="padding:10px 14px;font-weight:700;">Calculate</button>
+<h2 id="res"></h2>
+<script>
+function calcDisc(){
+  const o = parseFloat(document.getElementById('orig').value);
+  const d = parseFloat(document.getElementById('disc').value);
+  if(isNaN(o)||isNaN(d)){alert('Enter numbers'); return;}
+  const saving = o * d/100;
+  const finalp = o - saving;
+  document.getElementById('res').innerText = 'Final price: ' + finalp.toFixed(2) + ' | You save: ' + saving.toFixed(2);
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Percentage Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Percentage Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id="value" placeholder="Value" style="padding:8px; width:150px;"/> % of <input id="percent" placeholder="Percent" style="padding:8px; width:120px;"/><br/><br/>
+<button onclick="calcPerc()" style="padding:10px 14px;font-weight:700;">Calculate</button>
+<h2 id="res"></h2>
+<script>
+function calcPerc(){
+  const v = parseFloat(document.getElementById('value').value);
+  const p = parseFloat(document.getElementById('percent').value);
+  if(isNaN(v)||isNaN(p)){alert('Enter numbers'); return;}
+  document.getElementById('res').innerText = (p/100)*v;
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

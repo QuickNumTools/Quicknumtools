@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Age Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Age Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id="dob" type="date" style="padding:8px;"/><br/><br/>
+<button onclick="calcAge()" style="padding:10px 14px;font-weight:700;">Calculate Age</button>
+<h2 id="res"></h2>
+<script>
+function calcAge(){
+  const dob = document.getElementById('dob').value;
+  if(!dob){alert('Select date'); return;}
+  const diff = Date.now() - new Date(dob).getTime();
+  const age = new Date(diff).getUTCFullYear() - 1970;
+  document.getElementById('res').innerText = 'Your age: ' + age + ' years';
+}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

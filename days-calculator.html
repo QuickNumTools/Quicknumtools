@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Days Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section style="padding:20px; text-align:center;"><h1>Days Calculator</h1></section>
+<section style="padding:18px;">
+<label>Enter your birthday:</label><br/>
+<input id='bd' type='date' style='padding:8px;'/><br/><br/>
+<button onclick='daysUntil()' style='padding:10px 14px;font-weight:700;'>Days Until Next Birthday</button><h2 id='res'></h2>
+<script>
+function daysUntil(){
+  const d=new Date(document.getElementById('bd').value);
+  if(isNaN(d)){alert('Select date');return;}
+  const today=new Date(); const year=today.getFullYear();
+  const next=new Date(year,d.getMonth(),d.getDate());
+  if(next<today) next.setFullYear(year+1);
+  const diff=Math.ceil((next-today)/(1000*60*60*24));
+  document.getElementById('res').innerText=diff+' days until next occurrence';
+}
+</script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

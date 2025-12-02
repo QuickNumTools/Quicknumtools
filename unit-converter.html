@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Unit Converters - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Unit Converters</h1></section>
+<section style="padding:18px;">
+<select id='type' onchange='render()' style='padding:8px;'><option value='temp'>Temperature (C↔F)</option><option value='length'>Length (m↔ft)</option><option value='weight'>Weight (kg↔lb)</option></select>
+<div id='box' style='margin-top:14px'></div>
+<script>
+function render(){
+  const t=document.getElementById('type').value; let html='';
+  if(t==='temp') html=`<div class="input-row"><input id='v' placeholder='Value' style='padding:8px;width:120px;'/> <select id='u' style='padding:8px;'><option value='C'>Celsius</option><option value='F'>Fahrenheit</option></select><br/><br/><button onclick='conv()' style='padding:10px 14px;font-weight:700;'>Convert</button><h2 id='res'></h2>`;
+  if(t==='length') html=`<input id='v' placeholder='Value' style='padding:8px;width:120px;'/> <select id='u' style='padding:8px;'><option value='m'>Meters</option><option value='ft'>Feet</option></select><br/><br/><button onclick='conv()' style='padding:10px 14px;font-weight:700;'>Convert</button><h2 id='res'></h2>`;
+  if(t==='weight') html=`<input id='v' placeholder='Value' style='padding:8px;width:120px;'/> <select id='u' style='padding:8px;'><option value='kg'>Kilograms</option><option value='lb'>Pounds</option></select><br/><br/><button onclick='conv()' style='padding:10px 14px;font-weight:700;'>Convert</button><h2 id='res'></h2>`;
+  document.getElementById('box').innerHTML=html;
+}
+function conv(){
+  const v=Number(document.getElementById('v').value); const u=document.getElementById('u').value; if(isNaN(v)){alert('Enter value');return;}
+  let out='';
+  if(u==='C') out=(v*9/5+32).toFixed(2)+' °F'; if(u==='F') out=((v-32)*5/9).toFixed(2)+' °C';
+  if(u==='m') out=(v*3.28084).toFixed(3)+' ft'; if(u==='ft') out=(v/3.28084).toFixed(3)+' m';
+  if(u==='kg') out=(v*2.20462).toFixed(3)+' lb'; if(u==='lb') out=(v/2.20462).toFixed(3)+' kg';
+  document.getElementById('res').innerText=out;
+}
+render();
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Age in Weeks/Months Converter - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Age in Weeks/Months Converter</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='dob' type='date' style='padding:8px;'/> <br/><br/><button onclick='calc()' style='padding:10px 14px;font-weight:700;'>Calculate</button><h2 id='res'></h2>
+<script>
+function calc(){const d=new Date(document.getElementById('dob').value); if(isNaN(d)){alert('Select date');return;} const now=new Date(); const diff=(now-d)/1000; const weeks=Math.floor(diff/(7*24*3600)); const months=Math.floor((now.getFullYear()-d.getFullYear())*12 + (now.getMonth()-d.getMonth())); const years=Math.floor(weeks/52); document.getElementById('res').innerText = years+' years, '+months+' months, '+weeks+' weeks';}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>

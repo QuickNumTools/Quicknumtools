@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>QuickNumTools - Body Fat Calculator - Math Tools Hub</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<header class="main-header"><div class="logo">MathToolsHub</div><nav class="nav-menu"><a href="../index.html">Home</a><a href="../tools.html">All Tools</a></nav></header>
+<section class="tool-container"><h1>Body Fat Calculator</h1></section>
+<section style="padding:18px;">
+<div class="input-row"><input id='age' placeholder='Age' style='padding:8px;width:80px;'/> <select id='sex' style='padding:8px;'><option value='male'>Male</option><option value='female'>Female</option></select><br/><br/>
+<input id='wt' placeholder='Weight (kg)' style='padding:8px;width:120px;'/> <input id='ht' placeholder='Height (cm)' style='padding:8px;width:120px;'/><br/><br/>
+<button onclick='calcBF()' style='padding:10px 14px;font-weight:700;'>Calculate Body Fat % (estimate)</button><h2 id='res'></h2>
+<script>
+function calcBF(){const age=Number(document.getElementById('age').value);const sex=document.getElementById('sex').value;const wt=Number(document.getElementById('wt').value);const ht=Number(document.getElementById('ht').value)/100; if(!age||!wt||!ht){alert('Enter values');return;}const bmi=wt/(ht*ht); let bf=1.2*bmi + 0.23*age - (sex==='male'?16.2:5.4); document.getElementById('res').innerText = 'Estimated body fat: '+bf.toFixed(2)+'%';}
+</div></script>
+</section>
+<footer class="footer"><p>© 2025 Math Tools Hub</p></footer>
+</body></html>
